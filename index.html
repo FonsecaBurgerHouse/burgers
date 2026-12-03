@@ -284,22 +284,27 @@
     .card-img-wrapper {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 3 / 4;
       border-radius: var(--radius-md);
       overflow: hidden;
       cursor: pointer;
-      background: #101322;
+      background: #0B0D17;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
     }
 
     .card-image {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 35%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: calc(var(--radius-md) - 3px);
       transition: transform .35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .card:hover .card-image { transform: scale(1.04); }
+    .card:hover .card-image { transform: scale(1.03); }
 
     .card-header {
       display: flex;
@@ -375,8 +380,9 @@
         border-radius: 15px;
       }
       .card-img-wrapper {
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 3 / 4;
         border-radius: 11px;
+        padding: 3px;
       }
       .item-name { font-size: .88rem; }
       .item-price { font-size: .96rem; }
@@ -1088,7 +1094,7 @@
     let paymentState = loadPayment();
     let modalItem = null;
     let modalQty = 1;
-    let addonCounts = {}; // { addonId: quantidade }
+    let addonCounts = {};
 
     const fmtMoney = (v) => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
 
@@ -1166,7 +1172,6 @@
       renderSection(DRINKS, 'gridDrinks', 'drink', false);
     }
 
-    // Modal de adicionais com múltiplas quantidades por adicional
     function openAddonsModal(sectionType, id) {
       const list = sectionType === 'combo' ? COMBOS : BURGERS;
       const item = list.find(i => i.id === id);
@@ -1486,7 +1491,6 @@
       }
     }
 
-    // Atualizar pills de navegação conforme rolagem
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
